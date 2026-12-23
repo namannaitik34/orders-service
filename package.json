@@ -11,7 +11,7 @@
   },
   "scripts": {
     "start": "node --import tsx src/main.ts",
-    "test": "node --import tsx --test test/*.test.ts",
+    "test": "node --import tsx --test \"test/**/*.test.ts\"",
     "typecheck": "tsc --noEmit",
     "coverage": "c8 --reporter=text --reporter=lcov --include=\"src/**/*.ts\" npm test",
     "traffic": "node --import tsx scripts/traffic.ts"

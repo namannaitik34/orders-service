@@ -60,3 +60,7 @@ npm run coverage   # writes coverage/lcov.info
 ## License
 
 MIT
+
+## Known limits
+
+This service was written as a repair target for [night-alert-desk](https://github.com/namannaitik34/night-alert-desk). It contains several bugs placed on purpose, which show up as errors for unusual requests. Don't use it for real orders.
