@@ -33,7 +33,9 @@ export function applyDiscount(code: string, subtotalCents: number, now: Date): D
   const discount = findDiscount(code);
   if (!discount) return { ok: false, reason: 'unknown_code' };
   if (isExpired(discount, now)) {
-    return { ok: false, reason: 'expired', endedOn: discount.endsAt!.slice(0, 10) };
+    return discount.endsAt === undefined
+      ? { ok: false, reason: 'expired' }
+      : { ok: false, reason: 'expired', endedOn: discount.endsAt.slice(0, 10) };
   }
   if (subtotalCents < (discount.minimumCents ?? 0)) return { ok: false, reason: 'below_minimum' };
   const discountCents = Math.round((subtotalCents * discount.percent) / 100);
