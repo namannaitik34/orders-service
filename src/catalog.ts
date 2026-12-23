@@ -43,6 +43,7 @@ export function formatPrice(cents: number): string {
 /** Product with a display price, or `unknown_product` when the id is not in the catalog. */
 export function productDetails(id: string): ProductDetailsResult {
   const product = BY_ID[id];
+  if (!product) return { ok: false, reason: 'unknown_product' };
   const displayPrice = formatPrice(product.priceCents);
   return { ok: true, product: { ...product, displayPrice } };
 }
