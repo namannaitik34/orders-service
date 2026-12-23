@@ -27,6 +27,6 @@ export function salesReport(orders: readonly Order[], day?: string): SalesReport
   return {
     orderCount: sold.length,
     revenueCents: sum(sold.map((order) => order.totalCents)),
-    topProductId: ranked[0][0],
+    topProductId: ranked[0]?.[0] ?? null,
   };
 }
