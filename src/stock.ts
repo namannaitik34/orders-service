@@ -1,3 +1,4 @@
+import { findProduct } from './catalog.ts';
 import type { CartLine } from './types.ts';
 
 export interface StockLevel {
@@ -25,12 +26,16 @@ export function availableUnits(levels: StockLevels, productId: string): number {
   return level ? level.onHand - level.reserved : 0;
 }
 
-/** Reserves every line or none, failing with `insufficient_stock` on the first short line. */
+/**
+ * Reserves every line or none, failing with `insufficient_stock` on the first short line.
+ * Digital goods without a stock record are accepted unreserved; other products without one are short.
+ */
 export function reserve(levels: StockLevels, lines: readonly CartLine[]): ReserveResult {
   const next = { ...levels };
   for (const { productId, quantity } of lines) {
     const level = next[productId];
-    if (level.onHand - level.reserved < quantity) {
+    if (!level && findProduct(productId)?.category === 'digital') continue;
+    if (!level || level.onHand - level.reserved < quantity) {
       return { ok: false, reason: 'insufficient_stock', productId };
     }
     next[productId] = { ...level, reserved: level.reserved + quantity };
