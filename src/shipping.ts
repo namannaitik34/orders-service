@@ -24,7 +24,8 @@ export function zoneFor(country: string): Zone {
 
 /** Quotes shipping. Without an address the goods are collected in store, which is free. */
 export function quoteShipping(weightGrams: number, address?: Address): ShippingQuote {
-  const zone = zoneFor(address!.country);
+  if (!address) return { method: 'pickup', costCents: 0 };
+  const zone = zoneFor(address.country);
   const kilos = Math.ceil(weightGrams / 1000);
   return { method: 'delivery', costCents: zone.baseCents + kilos * zone.perKiloCents };
 }
