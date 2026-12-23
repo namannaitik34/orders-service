@@ -11,6 +11,9 @@ export type PriceResult =
     }
   | { ok: false; reason: 'unknown_product'; productId: string };
 
+/** Currency reported when a cart has no lines to take one from. */
+const DEFAULT_CURRENCY: Currency = 'EUR';
+
 export function sum(values: readonly number[]): number {
   return values.reduce((total, value) => total + value, 0);
 }
@@ -32,7 +35,7 @@ export function priceCart(cart: readonly CartLine[]): PriceResult {
   }
   return {
     ok: true,
-    currency: lines[0].currency,
+    currency: lines[0]?.currency ?? DEFAULT_CURRENCY,
     lines,
     subtotalCents: sum(lines.map((line) => line.totalCents)),
     weightGrams: sum(lines.map((line) => line.weightGrams)),
