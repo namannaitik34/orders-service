@@ -1,0 +1,25 @@
+{
+  "name": "orders-service",
+  "version": "0.1.0",
+  "description": "Sample shop backend with synthetic traffic, made for testing",
+  "private": true,
+  "license": "MIT",
+  "author": "Naman Naitik",
+  "type": "module",
+  "engines": {
+    "node": ">=24"
+  },
+  "scripts": {
+    "start": "node --import tsx src/main.ts",
+    "test": "node --import tsx --test test/*.test.ts",
+    "typecheck": "tsc --noEmit",
+    "coverage": "c8 --reporter=text --reporter=lcov --include=\"src/**/*.ts\" npm test",
+    "traffic": "node --import tsx scripts/traffic.ts"
+  },
+  "devDependencies": {
+    "@types/node": "^24.0.0",
+    "c8": "^10.1.0",
+    "tsx": "^4.19.0",
+    "typescript": "^5.9.0"
+  }
+}
