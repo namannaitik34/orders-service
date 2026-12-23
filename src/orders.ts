@@ -70,7 +70,8 @@ export function placeOrder(
 
 /** Cancels a placed order and returns its units to stock. */
 export function cancelOrder(state: ShopState, id: string): CancelResult {
-  const order = state.orders[id];
+  const order = Object.hasOwn(state.orders, id) ? state.orders[id] : undefined;
+  if (!order) return { ok: false, reason: 'not_found' };
   if (order.status === 'cancelled') return { ok: false, reason: 'already_cancelled' };
   return save(state, { ...order, status: 'cancelled' }, release(state.stock, order.lines));
 }
