@@ -21,7 +21,7 @@ export function intParam(value: string | null, fallback: number): number {
  * available pages and `size` to 1..MAX_PAGE_SIZE.
  */
 export function paginate<T>(items: readonly T[], page: number, size: number): Page<T> {
-  const limit = Math.min(size, MAX_PAGE_SIZE);
+  const limit = Math.min(Math.max(size, 1), MAX_PAGE_SIZE);
   const totalPages = Math.ceil(items.length / limit);
   const current = Math.min(Math.max(page, 1), Math.max(totalPages, 1));
   const start = (current - 1) * limit;
